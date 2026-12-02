@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tómbola Digital · Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --rojo:#c81e2b; --rojo-osc:#7d0f1c; --verde:#0f7a4a; --oro:#ffcf5a; --crema:#fff6e0; --noche:#0d1b2e; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; font-family:'Baloo 2', system-ui, sans-serif; color:var(--crema);
+    background:radial-gradient(ellipse at 50% 0%, #1d3a63 0%, var(--noche) 65%) fixed; display:grid; place-items:center; padding:32px 20px; }
+  .pix { font-family:'Press Start 2P', ui-monospace, monospace; }
+  main { width:100%; max-width:980px; text-align:center; }
+  h1 { font-size:clamp(18px, 3.4vw, 34px); color:var(--oro); text-shadow:4px 4px 0 var(--rojo-osc); margin:0 0 14px; line-height:1.5; }
+  .lead { font-size:clamp(16px, 1.8vw, 21px); opacity:.9; margin:0 auto 34px; max-width:640px; line-height:1.35; }
+  .opts { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px; }
+  a.opt { display:flex; flex-direction:column; text-decoration:none; color:inherit; background:#0008; border:4px solid var(--oro); border-radius:22px; padding:26px 24px 24px;
+    box-shadow:0 10px 0 #0006; transition:transform .15s, box-shadow .15s; }
+  a.opt:hover, a.opt:focus-visible { transform:translateY(-6px); box-shadow:0 16px 0 #0006, 0 0 40px #ffcf5a66; outline:none; }
+  .ico { font-size:64px; line-height:1; margin-bottom:14px; }
+  .tag { font-size:11px; color:#9fe6b8; margin-bottom:10px; }
+  h2 { font-size:clamp(14px, 1.7vw, 18px); color:var(--oro); margin:0 0 14px; line-height:1.5; }
+  .opt p { font-size:18px; line-height:1.35; margin:0 0 22px; opacity:.92; flex:1; }
+  .go { align-self:center; background:var(--oro); color:#5a2a00; border-radius:14px; padding:14px 22px; font-size:12px; box-shadow:0 6px 0 #b8860b; }
+  .foot { margin-top:30px; font-size:15px; opacity:.7; line-height:1.4; }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="pix">★ TÓMBOLA DIGITAL ★</h1>
+  <p class="lead">Elige el tipo de tómbola que quieres probar. Las dos tienen los mismos controles; cambia la forma en que aparecen los participantes.</p>
+  <div class="opts">
+    <a class="opt" href="nieve.html">
+      <div class="ico">❄️</div>
+      <div class="tag pix">OPCIÓN A</div>
+      <h2 class="pix">EFECTO NIEVE</h2>
+      <p>Los nombres de todos los participantes caen como copos de nieve. Al girar, entran en espiral a la ruleta y sale el ganador.</p>
+      <span class="go pix">▶ PROBAR</span>
+    </a>
+    <a class="opt" href="dos-etapas.html">
+      <div class="ico">⭐</div>
+      <div class="tag pix">OPCIÓN B</div>
+      <h2 class="pix">DOS ETAPAS</h2>
+      <p>Primero aparece un muro con todos los participantes y se eligen 24 finalistas. Después, la ruleta decide al ganador entre ellos.</p>
+      <span class="go pix">▶ PROBAR</span>
+    </a>
+  </div>
+  <p class="foot">Versión provisional con datos de ejemplo: los nombres y premios son inventados y nada se guarda.<br>Se ve mejor en pantalla completa de computadora (1920×1080).</p>
+</main>
+</body>
+</html>
