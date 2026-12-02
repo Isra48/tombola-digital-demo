@@ -16,6 +16,7 @@
   .note { background:#000a; font-size:13px; padding:6px 14px; display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; flex:none; }
   .note b { color:var(--oro); }
   .note a { color:#fff; background:#24476f; border:1px solid #5fa2e8; border-radius:8px; padding:3px 10px; font-size:12px; text-decoration:none; }
+  .note a.back { background:var(--oro); color:#5a2a00; border-color:#fff; font-family:'Press Start 2P', monospace; font-size:10px; padding:7px 12px; box-shadow:0 3px 0 #b8860b; }
   .note a.on { background:#c81e2b; border-color:#fff; }
   .note button { background:#24476f; color:#fff; border:1px solid #5fa2e8; border-radius:8px; padding:3px 10px; font-size:12px; }
 
@@ -122,7 +123,7 @@
 </style>
 </head>
 <body>
-<div class="note"><span><b>Tómbola Digital · demo</b></span><a href="index.html">← Elegir tipo</a><a href="nieve.html">A · Efecto nieve</a><a class="on" href="dos-etapas.html">B · Dos etapas</a><span>· Datos de ejemplo. Primero el muro con todos; 24 finalistas pasan a la ruleta.</span></div>
+<div class="note"><span><b>Tómbola Digital · demo</b></span><a class="back" href="index.html">◀ CAMBIAR DE TÓMBOLA</a><a href="nieve.html">A · Efecto nieve</a><a class="on" href="dos-etapas.html">B · Dos etapas</a><span>· Datos de ejemplo. Primero el muro con todos; 24 finalistas pasan a la ruleta.</span></div>
 
 <div class="wall" id="wall" hidden><h3 class="pix" id="wallT"></h3><div class="tiles" id="tiles"></div></div>
 <div class="stage">
