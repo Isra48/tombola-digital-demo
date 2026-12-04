@@ -23,6 +23,15 @@
   h2 { font-size:clamp(14px, 1.7vw, 18px); color:var(--oro); margin:0 0 14px; line-height:1.5; }
   .opt p { font-size:18px; line-height:1.35; margin:0 0 22px; opacity:.92; flex:1; }
   .go { align-self:center; background:var(--oro); color:#5a2a00; border-radius:14px; padding:14px 22px; font-size:12px; box-shadow:0 6px 0 #b8860b; }
+  .prev { display:flex; align-items:center; gap:20px; text-align:left; text-decoration:none; color:inherit; margin-top:28px; background:#0006; border:3px dashed #fff6e066; border-radius:18px; padding:18px 22px;
+    transition:transform .15s, border-color .15s; }
+  .prev:hover, .prev:focus-visible { transform:translateY(-4px); border-color:var(--oro); outline:none; }
+  .prev .ico { font-size:44px; margin:0; }
+  .prev .txt { flex:1; }
+  .prev h2 { margin:0 0 6px; font-size:clamp(12px, 1.4vw, 15px); }
+  .prev p { margin:0; font-size:17px; line-height:1.35; opacity:.9; }
+  .prev .go { flex:none; background:var(--crema); box-shadow:0 6px 0 #b9ab85; }
+  @media (max-width:640px) { .prev { flex-direction:column; text-align:center; } }
   .foot { margin-top:30px; font-size:15px; opacity:.7; line-height:1.4; }
 </style>
 </head>
@@ -46,6 +55,15 @@
       <span class="go pix">▶ PROBAR</span>
     </a>
   </div>
+  <a class="prev" href="2025/">
+    <div class="ico">🎄</div>
+    <div class="txt">
+      <div class="tag pix">PARA COMPARAR</div>
+      <h2 class="pix">TÓMBOLA DEL AÑO PASADO</h2>
+      <p>La versión 2025, tal como se usó: eliges categoría y premio, y aparece la lista de ganadores. Ya trae datos de ejemplo cargados.</p>
+    </div>
+    <span class="go pix">▶ ABRIR</span>
+  </a>
   <p class="foot">Versión provisional con datos de ejemplo: los nombres y premios son inventados y nada se guarda.<br>Se ve mejor en pantalla completa de computadora (1920×1080).</p>
 </main>
 </body>
