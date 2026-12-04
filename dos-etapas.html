@@ -120,9 +120,30 @@
   .tiles div.hot { background:#ffffff66; color:#fff; }
   .tiles.done div { opacity:.18; }
   .tiles.done div.fin { opacity:1; background:var(--oro); color:#4a2500; transform:scale(1.9); z-index:2; font-weight:800; overflow:visible; width:max-content; padding:.3vh .6vh; justify-self:center; box-shadow:0 0 1.4vh #ffcf5a; }
+  /* Aviso para pantallas pequeñas: la demo no está adaptada a móvil ni tablet. */
+  .aviso-pantalla { display:none; }
+  @media (max-width:1023px) {
+    .aviso-pantalla { display:flex; position:fixed; inset:0; z-index:99999; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+      padding:28px 24px; text-align:center; overflow:auto; color:#fff6e0; font-family:'Baloo 2', system-ui, sans-serif;
+      background:radial-gradient(ellipse at 50% 0%, #1d3a63 0%, #0d1b2e 65%); }
+    .aviso-pantalla .ap-ico { font-size:56px; line-height:1; }
+    .aviso-pantalla h2 { margin:0; max-width:520px; font-family:'Press Start 2P', ui-monospace, monospace; font-size:15px; line-height:1.7; color:#ffcf5a; text-shadow:3px 3px 0 #7d0f1c; }
+    .aviso-pantalla p { margin:0; max-width:460px; font-size:18px; line-height:1.4; }
+    .aviso-pantalla .ap-sub { font-size:15px; opacity:.75; }
+    .aviso-pantalla a { margin-top:8px; text-decoration:none; background:#ffcf5a; color:#5a2a00; border-radius:14px; padding:14px 20px;
+      font-family:'Press Start 2P', ui-monospace, monospace; font-size:11px; box-shadow:0 6px 0 #b8860b; }
+  }
 </style>
 </head>
 <body>
+<div class="aviso-pantalla" role="alert">
+  <div class="ap-ico">🖥️</div>
+  <h2>ESTA DEMO SE VE MEJOR EN COMPUTADORA</h2>
+  <p>La tómbola está diseñada para proyectarse en pantalla grande y todavía no está adaptada a celulares ni tablets. Ábrela en una computadora, con una ventana de al menos 1024 px de ancho; se ve mejor en pantalla completa a 1920 × 1080.</p>
+  <p class="ap-sub">¿Ya estás en una computadora? Agranda la ventana del navegador y este aviso desaparece.</p>
+  <a href="index.html">◀ VOLVER AL INICIO</a>
+</div>
+
 <div class="note"><span><b>Tómbola Digital · demo</b></span><a class="back" href="index.html">◀ CAMBIAR DE TÓMBOLA</a><a href="nieve.html">A · Efecto nieve</a><a class="on" href="dos-etapas.html">B · Dos etapas</a><span>· Datos de ejemplo. Primero el muro con todos; 24 finalistas pasan a la ruleta.</span></div>
 
 <div class="wall" id="wall" hidden><h3 class="pix" id="wallT"></h3><div class="tiles" id="tiles"></div></div>

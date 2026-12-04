@@ -32,6 +32,11 @@
   .prev p { margin:0; font-size:17px; line-height:1.35; opacity:.9; }
   .prev .go { flex:none; background:var(--crema); box-shadow:0 6px 0 #b9ab85; }
   @media (max-width:640px) { .prev { flex-direction:column; text-align:center; } }
+  .aviso { display:none; }
+  @media (max-width:1023px) {
+    .aviso { display:block; margin:0 auto 26px; max-width:640px; background:#ffcf5a; color:#3d1c00; border-radius:16px; padding:14px 18px; font-size:17px; line-height:1.35; box-shadow:0 6px 0 #b8860b; }
+    .aviso b { display:block; margin-bottom:2px; }
+  }
   .foot { margin-top:30px; font-size:15px; opacity:.7; line-height:1.4; }
 </style>
 </head>
@@ -39,6 +44,7 @@
 <main>
   <h1 class="pix">★ TÓMBOLA DIGITAL ★</h1>
   <p class="lead">Elige el tipo de tómbola que quieres probar. Las dos tienen los mismos controles; cambia la forma en que aparecen los participantes.</p>
+  <p class="aviso" role="note"><b>🖥️ Mejor ábrela en una computadora</b>Las tómbolas están diseñadas para pantalla grande (1024 px de ancho o más) y todavía no están adaptadas a celulares ni tablets. Desde este dispositivo solo verás un aviso.</p>
   <div class="opts">
     <a class="opt" href="nieve.html">
       <div class="ico">❄️</div>
