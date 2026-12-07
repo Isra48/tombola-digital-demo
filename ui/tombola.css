@@ -18,7 +18,9 @@ button { font-family:inherit; cursor:pointer; border:0; padding:0; color:inherit
 
 .bg { position:fixed; inset:-30px; background:linear-gradient(#fff6,#fff6), url(bg.webp) center / cover no-repeat; transition:filter .35s; }
 .stage { --ex:0px; --ey:0px; --fall:1200px; position:fixed; left:50%; top:50%; width:1920px; height:1080px; transform-origin:50% 50%; transform:translate(-50%,-50%); }
-.main, .snow { position:absolute; transition:filter .35s; }
+/* .capa agrupa nieve + interfaz para desenfocarlas de una sola vez cuando hay un modal. */
+.capa { position:absolute; inset:0; transition:filter .35s; }
+.main, .snow { position:absolute; }
 .snow { inset:0; z-index:0; pointer-events:none; }
 .main, .reveal { left:var(--ex); top:var(--ey); width:1920px; height:1080px; }
 .main { z-index:1; }
@@ -30,7 +32,7 @@ button { font-family:inherit; cursor:pointer; border:0; padding:0; color:inherit
 .stage > img, .main > img { position:absolute; display:block; user-select:none; -webkit-user-drag:none; }
 
 /* Fondo desenfocado mientras hay un modal abierto */
-body.modal .bg, body.modal .main, body.modal .snow { filter:blur(11px) saturate(.9); }
+body.modal .bg, body.modal .capa { filter:blur(11px) saturate(.9); }
 body.modal .flake { animation-play-state:paused; }
 .veil { position:absolute; inset:-1200px; z-index:7; background:#3b4d6b; opacity:0; pointer-events:none; transition:opacity .35s; }
 body.modal .veil { opacity:.5; pointer-events:auto; }
@@ -49,10 +51,12 @@ body.rafaga .title { opacity:0; transform:scale(.94); }
 .ring { inset:0; width:100%; height:100%; opacity:.8; }
 .tint { position:absolute; left:50%; top:50%; width:472px; height:472px; margin:-236px 0 0 -236px; border-radius:50%; opacity:.9; }
 .seg { position:absolute; left:50%; top:50%; width:228px; height:22px; margin-top:-11px; transform-origin:0 50%; padding-right:12px;
-  font-size:17.5px; line-height:22px; font-weight:800; text-align:right; white-space:nowrap; color:var(--marino); transition:filter .5s, color .25s; }
+  font-size:17.5px; line-height:22px; font-weight:800; text-align:right; white-space:nowrap; color:var(--marino); transition:color .25s; }
 .seg:nth-child(odd) { color:#7c0210; }
 .seg span { display:inline-block; transition:transform .3s cubic-bezier(.2,1.6,.4,1); transform-origin:100% 50%; }
-.wheel.fast .seg { filter:blur(4px); }
+/* Los nombres van en un grupo: al girar rápido se desenfoca el grupo, no cada nombre. */
+.names { position:absolute; inset:0; transition:filter .5s; }
+.wheel.fast .names { filter:blur(4px); }
 .seg.in { animation:segIn .38s cubic-bezier(.2,.9,.3,1) backwards; }
 @keyframes segIn { from { opacity:0; } }
 .seg.in span { animation:segPop .38s cubic-bezier(.2,1.4,.4,1) backwards; animation-delay:inherit; }
@@ -157,13 +161,17 @@ body.modal .flake span, body.modal .flake i { animation-play-state:paused; }
 .hall h3 { animation-delay:.26s; } .hall p { animation-delay:.34s; } .hall .x { animation-delay:.42s; }
 .hall .gift { animation-duration:.6s; animation-delay:calc(.44s + var(--i, 0) * 40ms); }
 @keyframes fogIn { from { opacity:0; filter:blur(14px); transform:translateY(18px) scale(.97); } }
+/* Solo las primeras 12 tarjetas salen desenfocadas; el resto entra igual pero sin desenfoque (con 150 ganadores era muy pesado). */
+.hall .gift.lite { animation-name:fogInLite; }
+@keyframes fogInLite { from { opacity:0; transform:translateY(18px) scale(.97); } }
 .hall.bye { animation:fogOut .22s ease-in forwards; pointer-events:none; }
 @keyframes fogOut { to { opacity:0; filter:blur(10px); transform:scale(1.015); } }
 
 .mist { position:absolute; inset:-12%; z-index:11; pointer-events:none; opacity:0; overflow:hidden; }
 .mist.go { animation:mist 1.35s ease-in-out both; }
 @keyframes mist { 0% { opacity:0; } 26% { opacity:1; } 100% { opacity:0; } }
-.mist::before, .mist::after, .mist i { content:""; position:absolute; border-radius:50%; will-change:transform; }
+.mist::before, .mist::after, .mist i { content:""; position:absolute; border-radius:50%; }
+.mist.go::before, .mist.go::after, .mist.go i { will-change:transform; }
 .mist::before { left:38%; top:-18%; width:86%; height:124%; background:radial-gradient(closest-side, #fff 0, #ffffffe0 34%, #fff0 100%); }
 .mist::after { left:20%; top:22%; width:96%; height:110%; background:radial-gradient(closest-side, #f1f7fe 0, #eaf3fdd6 30%, #eaf3fd00 100%); }
 .mist i { left:6%; top:-6%; width:78%; height:108%; background:radial-gradient(closest-side, #fffffff0 0, #ffffffb0 38%, #fff0 100%); }

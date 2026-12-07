@@ -28,6 +28,7 @@
   var QTYS=[1,2,3,5,10,20];
   var ci=0, pi=0, qi=0, turns=0, pending=null, winners=[], N=24;
   var wheel=$('wheel'), tint=$('tint'), pointer=$('pointer');
+  var names=document.createElement('div'); names.className='names'; wheel.appendChild(names);   // grupo de nombres: un solo desenfoque al girar
   var ICO_OK='<svg viewBox="0 0 33 33"><circle cx="16.5" cy="16.5" r="16.5" fill="#fdfdfa"/><path d="M9.5 17.2l4.6 4.6 9.4-10" fill="none" stroke="#1d8a2d" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ICO_NO='<svg viewBox="0 0 33 33"><circle cx="16.5" cy="16.5" r="16.5" fill="#fdfdfa"/><path d="M11 11l11 11M22 11L11 22" fill="none" stroke="#6b7686" stroke-width="4.2" stroke-linecap="round"/></svg>';
 
@@ -68,10 +69,10 @@
   }
   function drawWheel(people, paso){
     wheel.querySelectorAll('.seg').forEach(function(s){ s.remove(); });
-    people.forEach(function(p,i){ var s=document.createElement('div'); s.className='seg'+(paso?' in':''); if(paso){ s.style.animationDelay=(i*paso)+'ms'; } s.innerHTML='<span></span>'; s.firstChild.textContent=short(p.n); s.style.transform='rotate('+(i*(360/N)-90)+'deg)'; wheel.appendChild(s); });
+    people.forEach(function(p,i){ var s=document.createElement('div'); s.className='seg'+(paso?' in':''); if(paso){ s.style.animationDelay=(i*paso)+'ms'; } s.innerHTML='<span></span>'; s.firstChild.textContent=short(p.n); s.style.transform='rotate('+(i*(360/N)-90)+'deg)'; names.appendChild(s); });
   }
   function filler(k){ var out=[], used={}; while(out.length<k){ var p=pool[rnd(pool.length)]; if(!used[p.e]){ used[p.e]=1; out.push(p);} } return out; }
-  function card(w,i){ return '<div class="gift" style="--i:'+Math.min(i,17)+'"><div class="name">'+w.n+'</div><div class="emp">#'+w.e+'</div></div>'; }
+  function card(w,i){ return '<div class="gift'+(i<12?'':' lite')+'" style="--i:'+Math.min(i,17)+'"><div class="name">'+w.n+'</div><div class="emp">#'+w.e+'</div></div>'; }
 
   function render(bump){
     var p=cur();
@@ -232,15 +233,19 @@
       gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.35,'rgba(255,255,255,.95)'); gr.addColorStop(.6,'rgba(214,232,252,.55)'); gr.addColorStop(1,'rgba(150,190,240,0)');
       dg.fillStyle=gr; dg.fillRect(0,0,64,64);
       function nuevo(arriba){ var d=Math.random(), cristal=Math.random()<.16;
-        return { x:Math.random()*W, y:arriba?-30:Math.random()*H, d:d, r:cristal?7+d*11:2.2+d*5.5, v:26+d*62+Math.random()*14, f:Math.random()*6.28, w:.5+Math.random()*1.1, a:10+d*26, rot:Math.random()*6.28, vr:(Math.random()-.5)*1.2, c:cristal }; }
+        return { x:Math.random()*W, y:arriba?-30:Math.random()*H, d:d, r:cristal?7+d*11:2.2+d*5.5, v:26+d*62+Math.random()*14, f:Math.random()*6.28, w:.5+Math.random()*1.1, a:10+d*26, rot:Math.random()*6.28, vr:(Math.random()-.5)*1.2, c:cristal, s:cristal?sello(7+d*11, d):null }; }
       var copos=[]; for(var i=0;i<170;i++) copos.push(nuevo(false));
-      function cristal(c){ g.save(); g.translate(c.px, c.y); g.rotate(c.rot); g.globalAlpha=.55+c.d*.45; g.lineWidth=1.2+c.d*1.1; g.lineCap='round';
-        g.strokeStyle='#fff'; g.shadowColor='rgba(70,125,205,.75)'; g.shadowBlur=5;
-        g.beginPath(); for(var k=0;k<6;k++){ var an=k*Math.PI/3, cx=Math.cos(an), sy=Math.sin(an), r=c.r;
+      // La sombra difuminada es lo caro: cada cristal se dibuja una sola vez en su propio lienzo (x2 para que
+      // no pierda nitidez) y en cada cuadro solo se estampa girado.
+      function sello(r, d){ var m=Math.ceil(r+10), s=document.createElement('canvas'); s.width=s.height=m*4; s.m=m;
+        var g=s.getContext('2d'); g.scale(2,2); g.translate(m,m); g.lineWidth=1.2+d*1.1; g.lineCap='round';
+        g.strokeStyle='#fff'; g.shadowColor='rgba(70,125,205,.75)'; g.shadowBlur=10;
+        g.beginPath(); for(var k=0;k<6;k++){ var an=k*Math.PI/3, cx=Math.cos(an), sy=Math.sin(an);
           g.moveTo(0,0); g.lineTo(cx*r, sy*r);
           var bx=cx*r*.58, by=sy*r*.58, l=r*.34;
           g.moveTo(bx,by); g.lineTo(bx+Math.cos(an+.9)*l, by+Math.sin(an+.9)*l); g.moveTo(bx,by); g.lineTo(bx+Math.cos(an-.9)*l, by+Math.sin(an-.9)*l); }
-        g.stroke(); g.restore(); }
+        g.stroke(); return s; }
+      function cristal(c){ var m=c.s.m; g.save(); g.translate(c.px, c.y); g.rotate(c.rot); g.globalAlpha=.55+c.d*.45; g.drawImage(c.s, -m, -m, m*2, m*2); g.restore(); }
       function pinta(dt, t){
         if(cv.width!==Math.round(W)||cv.height!==Math.round(H)){ var fx=W/cv.width, fy=H/cv.height; copos.forEach(function(c){ c.x*=fx; c.y*=fy; }); cv.width=Math.round(W); cv.height=Math.round(H); }
         g.clearRect(0,0,W,H);
