@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tómbola · Efecto nieve · interfaz nueva</title>
+<link rel="preload" href="ui/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ui/tombola.css?v=6">
+</head>
+<body data-modo="nieve">
+<div class="aviso-pantalla" role="alert">
+  <img src="ui/title.webp" alt="¡Un cierre de altura!">
+  <h2>Esta tómbola se ve mejor en computadora</h2>
+  <p>Está diseñada para proyectarse en pantalla grande y todavía no está adaptada a celulares ni tablets. Ábrela en una computadora, con una ventana de al menos 1024 px de ancho; se ve mejor en pantalla completa a 1920 × 1080.</p>
+  <p class="ap-sub">¿Ya estás en una computadora? Agranda la ventana del navegador y este aviso desaparece.</p>
+  <a href="index.html">◀ Volver al inicio</a>
+</div>
+
+<div class="bg"></div>
+<div class="stage" id="stage">
+  <div class="snow" id="snow"></div>
+  <div class="main">
+    <img class="logo" src="ui/logo.svg" alt="Grupo Elektra">
+    <img class="title" src="ui/title.webp" alt="¡Un cierre de altura!">
+    <button class="music" id="music" aria-label="Música de fondo" title="Música de fondo"><svg viewBox="0 0 34 34"><path d="M5 13h5l7-6v20l-7-6H5z" stroke-linejoin="round"/><path class="w" d="M22 12.5c2 2.5 2 6.500 0 9M25.500 9c4 4.500 4 11.500 0 16" fill="none"/><path class="x" d="M22.500 13.500l7 7m0-7l-7 7" fill="none"/></svg></button>
+    <div class="streak" id="streak" hidden><div class="st" id="streakT"></div><div id="streakL"></div></div>
+
+    <div class="wheel-wrap">
+      <div class="glow"></div>
+      <img class="globe" src="ui/globe.webp" alt="">
+      <div class="wheel" id="wheel"><img class="ring" src="ui/ring.webp" alt=""><div class="tint" id="tint"></div></div>
+      <img class="pointer" id="pointer" src="ui/pointer.webp" alt="">
+    </div>
+
+    <div class="plaque a"><img src="ui/ico-people.svg" alt=""><div class="num" id="inGame"></div><div class="lbl">Participantes</div></div>
+    <div class="plaque b" id="stock"><img src="ui/ico-gift.svg" alt=""><div class="num" id="sNum"></div><div class="lbl">Disponibles</div></div>
+    <button class="chest" id="chest" hidden><img src="ui/ico-gift.svg" alt="">Ver ganadores <b id="chestN"></b></button>
+
+    <img class="bar" src="ui/bar.webp" alt="">
+    <img class="divider" src="ui/divider.webp" alt="" style="left:737.3px">
+    <img class="divider" src="ui/divider.webp" alt="" style="left:1276.8px">
+    <button class="ar" id="cPrev" style="left:217.5px" aria-label="Categoría anterior"><svg viewBox="0 0 24 30"><path d="M18 3L5 15l13 12"/></svg></button>
+    <div class="sel" style="left:468px"><div class="lbl">Categoría</div><div class="val"><span id="cVal"></span></div></div>
+    <button class="ar r" id="cNext" style="left:646.6px" aria-label="Categoría siguiente"><svg viewBox="0 0 24 30"><path d="M6 3l13 12L6 27"/></svg></button>
+    <button class="ar" id="pPrev" style="left:752.8px" aria-label="Premio anterior"><svg viewBox="0 0 24 30"><path d="M18 3L5 15l13 12"/></svg></button>
+    <div class="sel" style="left:1003px"><div class="lbl">Premio</div><div class="val"><span id="pVal"></span></div></div>
+    <button class="ar r" id="pNext" style="left:1181.9px" aria-label="Premio siguiente"><svg viewBox="0 0 24 30"><path d="M6 3l13 12L6 27"/></svg></button>
+    <button class="ar" id="qPrev" style="left:1288.1px" aria-label="Menos ganadores"><svg viewBox="0 0 24 30"><path d="M18 3L5 15l13 12"/></svg></button>
+    <div class="sel" style="left:1538.5px"><div class="lbl">Cantidad</div><div class="val"><span id="qVal"></span></div></div>
+    <button class="ar r" id="qNext" style="left:1717.2px" aria-label="Más ganadores"><svg viewBox="0 0 24 30"><path d="M6 3l13 12L6 27"/></svg></button>
+
+    <button class="spin" id="spin">¡GIRAR!</button>
+  </div>
+
+  <div class="veil"></div>
+  <div class="wall" id="wall" hidden><h3 id="wallT"></h3><div class="tiles" id="tiles"></div></div>
+  <div class="hall" id="hall" hidden><button class="x" id="hallX">✕ CERRAR</button><h3>GANADORES</h3><p id="hallS"></p><div class="grid" id="hallG"></div></div>
+  <div class="mist" id="mist"><i></i></div>
+  <div class="reveal" id="reveal" hidden><div class="rbox" id="rbox"></div></div>
+</div>
+
+<div class="note"><span>Demo · datos de ejemplo</span><a class="back" href="index.html">◀ Menú</a><a class="A on" href="nieve-v2.html">A · Nieve</a><a class="B" href="dos-etapas-v2.html">B · Dos etapas</a></div>
+<script src="ui/tombola.js?v=6"></script>
+</body>
+</html>
